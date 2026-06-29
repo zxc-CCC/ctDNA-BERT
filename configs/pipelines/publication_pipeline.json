@@ -5,12 +5,26 @@
     "genome_blacklist": {
       "name": "hg19-blacklist.v2",
       "local_path": "resources/reference/hg19-blacklist.v2.bed.gz",
-      "remote_source": "/data_center_03/project/SR/zhangxuchao/SY_all/T-MethBERT/blacklist/hg19-blacklist.v2.bed.gz",
+      "remote_source": "/data_center_03/project/SR/project_user/SY_all/T-MethBERT/blacklist/hg19-blacklist.v2.bed.gz",
       "required_for_publication_reproduction": true,
       "restore_policy": "reference-resource; keep out of Git LFS unless repository policy allows reference BED files"
     }
   },
   "read_max_length": 64,
+  "read_dataset_builder": {
+    "entrypoint": "pipelines/00_build_read_dataset.py",
+    "accepted_inputs": [
+      "Bismark BAM with XM tags plus reference FASTA",
+      "prepared read CSV/TSV with sequence+methylation or modified_seq columns"
+    ],
+    "output_formats": [
+      "Arrow IPC .arrow plus JSON manifest",
+      "HuggingFace Dataset.save_to_disk directory"
+    ],
+    "default_writer": "arrow",
+    "default_split": "train",
+    "commit_outputs_to_git": false
+  },
   "target_total_reads_for_bam_mixtures": 30000000,
   "mixture_tables": {
     "constrained": "resources/mixtures/crd_normalized.csv",

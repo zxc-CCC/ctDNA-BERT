@@ -25,7 +25,7 @@ export MKL_NUM_THREADS=1
 
 ## Large Artifact Policy
 
-Weights, checkpoints, BAM/BAI/CRAM, Arrow datasets and large read-level tables are excluded from local Git-ready source. Their paths are recorded in `archive/manifests/`.
+Weights, checkpoints, BAM/BAI/CRAM, Arrow datasets and large read-level tables are excluded from local Git-ready source. The formal BAM/CSV-to-Arrow builder lives in `src/ctdna_bert/readprep/` and `pipelines/00_build_read_dataset.py`, so generated datasets can be recreated without committing the data artifacts themselves.
 
 ## Reference Blacklist
 
@@ -41,15 +41,9 @@ The original remote source path is recorded in `configs/pipelines/publication_pi
 
 The publication package provides a native ctDNA-BERT implementation under `src/ctdna_bert/models/native/`. It is import-safe without PyTorch, while actual model instantiation requires `torch>=2.0` in the `ctdna_training` training environment.
 
-## Legacy Index Rebuild
+## Local Archive Notes
 
-After adding or pruning local archive files, rebuild the GitHub-visible source map with:
-
-```bash
-PYTHONPATH=src python tools/build_legacy_code_index.py
-```
-
-This refreshes `archive/LEGACY_CODE_INDEX.tsv` and `docs/LEGACY_CODE_MAP.md`.
+Raw remote snapshots and legacy source maps are local release-preparation materials. They are intentionally not part of the GitHub main repository, which contains only the formal engineering package.
 
 ## Mixture Inputs
 

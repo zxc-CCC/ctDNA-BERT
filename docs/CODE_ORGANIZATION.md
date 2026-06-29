@@ -6,12 +6,18 @@ The package separates original provenance from refactored publication interfaces
 
 - `src/ctdna_bert/config.py`: environment config loader.
 - `src/ctdna_bert/methylation/tokens.py`: read-level methylation-aware tokenization.
+- `src/ctdna_bert/readprep/`: BAM/CSV-to-Arrow dataset construction.
+  - `schema.py`: normalized methylated-read records and legacy CSV row adapters.
+  - `cigar.py`: CIGAR parsing and query-tag projection onto reference coordinates.
+  - `bismark.py`: Bismark XM tag extraction from BAM alignments.
+  - `features.py`: ctDNA-BERT model feature encoding.
+  - `arrow.py`: Arrow IPC and HuggingFace `save_to_disk` writers with manifests.
+  - `builders.py` and `cli.py`: pipeline orchestration used by `pipelines/00_build_read_dataset.py`.
 - `src/ctdna_bert/bam/mixing.py`: BAM mixture sampling-plan calculations.
 - `src/ctdna_bert/genomics/intervals.py`: BED overlap index used by DMR/DISMIR filtering.
 - `src/ctdna_bert/genomics/blacklist.py`: gzipped BED loader and read-level genome blacklist exclusion logic.
 - `src/ctdna_bert/models/architecture.py`: BERT-stage configuration for MLM, tissue fine-tuning and PDX/CDX calibration.
 - `src/ctdna_bert/models/native/`: in-repository ctDNA-BERT implementation, including topology validation, methylation MLM masking, multimodal embeddings, relative-position attention, encoder blocks, MLM head and read classifier.
-- `src/ctdna_bert/archive/indexing.py`: generated source-index support for the read-only remote archive.
 - `src/ctdna_bert/pipelines/registry.py`: publication pipeline registry linking new entrypoints to legacy source scripts.
 
 ## Native Model Submodules
@@ -42,7 +48,7 @@ The package separates original provenance from refactored publication interfaces
 - `pipelines/07_benchmark_mixtures.py`
 - `pipelines/08_interpret_attention.py`
 
-These entrypoints currently emit resolved execution manifests and guard heavy execution. The legacy scripts listed in each registry entry preserve the complete original implementation history.
+Most entrypoints currently emit resolved execution manifests and guard heavy execution. `pipelines/00_build_read_dataset.py` additionally contains an executable BAM/CSV-to-Arrow builder for Bismark XM-tagged BAMs or prepared read tables. The legacy scripts listed in each registry entry preserve the original implementation provenance in the local archive.
 
 ## Main Repository Scope
 
