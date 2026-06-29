@@ -1,0 +1,18 @@
+{
+  "name": "ctdna_analysis",
+  "role": "analysis",
+  "conda_env": "ctdna_analysis",
+  "description": "Remote login3 analysis environment for mixture benchmarks, Stage I classification, FFPE transfer, mHap/DMR summaries and figure-generation workflows.",
+  "modules": [],
+  "thread_env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "entrypoints": {
+    "aggregate_samples": "pipelines/05_aggregate_samples.py",
+    "stage_i": "pipelines/06_run_stage_i.py",
+    "benchmark_mixtures": "pipelines/07_benchmark_mixtures.py",
+    "interpret_attention": "pipelines/08_interpret_attention.py"
+  }
+}

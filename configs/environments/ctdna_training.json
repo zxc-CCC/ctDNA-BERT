@@ -1,0 +1,19 @@
+{
+  "name": "ctdna_training",
+  "role": "training",
+  "conda_env": "ctdna_training",
+  "description": "Remote login3 training environment for ctDNA-BERT model pretraining, tissue fine-tuning, xenograft calibration and checkpointed inference.",
+  "modules": [],
+  "thread_env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "entrypoints": {
+    "build_dataset": "pipelines/00_build_read_dataset.py",
+    "train_mlm": "pipelines/01_pretrain_mlm.py",
+    "train_tissue": "pipelines/02_finetune_tissue.py",
+    "calibrate_pdx_cdx": "pipelines/03_calibrate_pdx_cdx.py",
+    "infer_reads": "pipelines/04_infer_reads.py"
+  }
+}

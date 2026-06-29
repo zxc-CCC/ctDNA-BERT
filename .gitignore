@@ -1,0 +1,40 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Heavy data and model artifacts are represented by manifests.
+/archive/
+/data/
+/models/
+/checkpoints/
+/outputs/
+/results/
+/figures/
+/logs/
+*.bam
+*.bai
+*.cram
+*.fastq
+*.fq
+*.arrow
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.pkl
+
+# Keep source manifests and small mixture definitions.
+!resources/
+!resources/mixtures/
+!resources/mixtures/*.csv
+
+# Local-only legacy archive utilities.
+/docs/LEGACY_CODE_MAP.md
+/src/ctdna_bert/archive/
+/tests/test_legacy_index.py
+/tools/build_legacy_code_index.py
+/crd_normalized.csv
+/dirichlet_normalized.csv
+/downSampleBamMix_target_total_3KMreads.sh

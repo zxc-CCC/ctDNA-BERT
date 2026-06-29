@@ -1,0 +1,40 @@
+{
+  "project": "ctDNA-BERT",
+  "reference_genome": "hg19",
+  "reference_resources": {
+    "genome_blacklist": {
+      "name": "hg19-blacklist.v2",
+      "local_path": "resources/reference/hg19-blacklist.v2.bed.gz",
+      "remote_source": "/data_center_03/project/SR/zhangxuchao/SY_all/T-MethBERT/blacklist/hg19-blacklist.v2.bed.gz",
+      "required_for_publication_reproduction": true,
+      "restore_policy": "reference-resource; keep out of Git LFS unless repository policy allows reference BED files"
+    }
+  },
+  "read_max_length": 64,
+  "target_total_reads_for_bam_mixtures": 30000000,
+  "mixture_tables": {
+    "constrained": "resources/mixtures/crd_normalized.csv",
+    "dirichlet": "resources/mixtures/dirichlet_normalized.csv"
+  },
+  "environments": {
+    "training": "configs/environments/ctdna_training.json",
+    "analysis": "configs/environments/ctdna_analysis.json"
+  },
+  "stages": [
+    "00_filter_genome_blacklist",
+    "00_build_read_dataset",
+    "01_pretrain_mlm",
+    "02_finetune_tissue",
+    "03_calibrate_pdx_cdx",
+    "04_infer_reads",
+    "05_aggregate_samples",
+    "06_run_stage_i",
+    "07_benchmark_mixtures",
+    "08_interpret_attention"
+  ],
+  "large_artifact_policy": {
+    "download_weights": false,
+    "download_bam_or_arrow": false,
+    "record_manifest_only": true
+  }
+}
