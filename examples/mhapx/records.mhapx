@@ -1,0 +1,3 @@
+# Synthetic example; inclusive 1-based CpG cytosine coordinates.
+chrSynthetic	5	13	101	3	+	0	2	SE	E/N
+chrSynthetic	5	13	110	2	-	1	2	PE_MERGED_OVERLAP	E/E

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use ctDNA-BERT, please cite this software using these metadata."
+type: software
+title: ctDNA-BERT
+authors:
+  - name: ctDNA-BERT contributors
+version: 0.2.8
+license: MIT
+abstract: >-
+  Software for paired methylation and fragment-end encoding, BERT training,
+  read scoring and sample-level analysis.
+keywords:
+  - cell-free DNA
+  - DNA methylation
+  - BERT

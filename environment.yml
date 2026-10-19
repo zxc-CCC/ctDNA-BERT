@@ -1,0 +1,14 @@
+name: ctDNA-BERT
+channels:
+  - pytorch
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - defaults::python=3.9.25
+  - pytorch::pytorch=1.13.0
+  - pip
+  - samtools=1.24
+  - pip:
+      - -r requirements-testing.txt
+      - -e .

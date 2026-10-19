@@ -1,0 +1,69 @@
+{
+  "project": "ctDNA-BERT",
+  "reference_genome": "hg19",
+  "reference_resources": {
+    "genome_blacklist": {
+      "name": "hg19-blacklist.v2",
+      "local_path": "resources/reference/hg19-blacklist.v2.bed.gz",
+      "required_for_blacklist_filtering": true,
+      "restore_policy": "Supply the versioned reference BED through --blacklist-bed."
+    }
+  },
+  "read_max_length": 64,
+  "read_dataset_builder": {
+    "entrypoint": "pipelines/00_build_read_dataset.py",
+    "accepted_inputs": [
+      "Bismark BAM with XM tags plus reference FASTA",
+      "prepared read CSV/TSV with sequence+methylation or modified_seq columns",
+      "MHAPX .mhapx[.gz] plus indexed reference FASTA and explicit CpG coordinate convention"
+    ],
+    "output_formats": [
+      "Arrow IPC .arrow plus JSON manifest",
+      "HuggingFace Dataset.save_to_disk directory"
+    ],
+    "default_writer": "arrow",
+    "default_split": "train",
+    "commit_outputs_to_git": false,
+    "tokenizer": "resources/tokenizer",
+    "max_bases": 200
+  },
+  "target_total_reads_for_bam_mixtures": 30000000,
+  "bam_mixing": {
+    "entrypoint": "pipelines/00_mix_bams.py",
+    "compatibility_script": "scripts/downSampleBamMix_target_total_3KMreads.sh",
+    "count_unit": "mapped alignment records, not read pairs or unique molecules",
+    "default_exclude_flags": 4,
+    "sampling": "template-name Bernoulli subsampling; expected total, not exact-size sampling",
+    "requires": "external samtools >=1.15 and Python >=3.9",
+    "parameter_source": "explicit CLI options; this JSON section documents the defaults"
+  },
+  "mixture_tables": {
+    "constrained": "resources/mixtures/crd_normalized.csv",
+    "dirichlet": "resources/mixtures/dirichlet_normalized.csv"
+  },
+  "environments": {
+    "training": "configs/environments/ctdna_training.json",
+    "analysis": "configs/environments/ctdna_analysis.json"
+  },
+  "stages": [
+    "00_register_checkpoint",
+    "00_mix_bams",
+    "00_separate_species",
+    "00_filter_genome_blacklist",
+    "00_build_read_dataset",
+    "00_build_mhapx_dataset",
+    "01_pretrain_mlm",
+    "02_finetune_tissue",
+    "03_finetune_xenograft",
+    "04_infer_reads",
+    "05_aggregate_samples",
+    "06_run_stage_i",
+    "07_benchmark_mixtures",
+    "08_interpret_attention"
+  ],
+  "large_artifact_policy": {
+    "download_weights": false,
+    "download_bam_or_arrow": false,
+    "record_manifest_only": true
+  }
+}

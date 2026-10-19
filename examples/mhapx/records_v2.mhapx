@@ -1,0 +1,3 @@
+# Synthetic v2 examples: 10 columns without RRBS end status, 11 with end status.
+chrSynthetic	5	13	101	3	+	0	2	SE	P/I
+chrSynthetic	5	13	110	2	-	1	2	PE_MERGED_OVERLAP	P/P	E/E

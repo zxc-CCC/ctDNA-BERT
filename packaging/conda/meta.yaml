@@ -1,0 +1,78 @@
+{% set version = load_file_regex(load_file='../../pyproject.toml', regex_pattern='version = "([^\"]+)"', from_recipe_dir=True).group(1) %}
+
+package:
+  name: ctdna-bert-packages
+  version: {{ version }}
+
+source:
+  path: ../..
+
+build:
+  number: 0
+
+outputs:
+  - name: ctdna-bert
+    build:
+      noarch: python
+      script: python -m pip install . --no-deps --no-build-isolation -vv
+      include_recipe: false
+      entry_points:
+        - ctdna-bert = ctdna_bert.cli:main
+        - ctdna-mix-bams = ctdna_bert.bam.cli:main
+        - ctdna-build-read-dataset = ctdna_bert.readprep.cli:main
+        - ctdna-register-checkpoint = ctdna_bert.inference.registration:main
+    requirements:
+      host:
+        - python {{ python }}
+        - pip
+        - setuptools >=77
+      run:
+        - python >=3.9
+        - numpy >=1.23,<2
+        - tokenizers >=0.19,<0.20
+    test:
+      imports:
+        - ctdna_bert
+        - ctdna_bert.cli
+      commands:
+        - ctdna-bert --version
+        - ctdna-bert resources
+        - ctdna-bert pretrain --dry-run
+        - ctdna-bert build-dataset --dry-run
+        - python -c "from ctdna_bert.methylation.subword import load_read_tokenizer; assert len(load_read_tokenizer().vocabulary) == 4098"
+    about:
+      license: MIT
+      license_family: MIT
+      license_file: LICENSE
+      summary: ctDNA-BERT core interfaces, trained BPE tokenizer and BERT architecture template
+
+  - name: ctdna-bert-full
+    build:
+      noarch: generic
+      include_recipe: false
+    requirements:
+      run:
+        - {{ pin_subpackage('ctdna-bert', exact=True) }}
+        - pyarrow >=12
+        - pysam >=0.23.3
+        - samtools >=1.15
+        - pytorch ==1.13.0
+        - transformers ==4.41.1
+        - safetensors >=0.4.1
+        - datasets >=2.14,<4
+        - pandas >=1.5
+        - scikit-learn >=1.2
+        - matplotlib-base >=3.7
+        - seaborn >=0.12
+        - scipy >=1.10
+    about:
+      license: MIT
+      license_family: MIT
+      license_file: LICENSE
+      summary: ctDNA-BERT core package with read preparation, model and analysis dependencies
+
+about:
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: ctDNA-BERT read preparation, BERT training and frozen read scoring

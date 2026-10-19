@@ -1,0 +1,19 @@
+{
+  "name": "ctdna_analysis",
+  "role": "analysis",
+  "conda_env": "ctDNA-BERT",
+  "description": "Local testing environment; supply an explicitly verified environment for a production run.",
+  "modules": [],
+  "thread_env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "entrypoints": {
+    "mix_bams": "pipelines/00_mix_bams.py",
+    "aggregate_samples": "pipelines/05_aggregate_samples.py",
+    "stage_i": "pipelines/06_run_stage_i.py",
+    "benchmark_mixtures": "pipelines/07_benchmark_mixtures.py",
+    "interpret_attention": "pipelines/08_interpret_attention.py"
+  }
+}
