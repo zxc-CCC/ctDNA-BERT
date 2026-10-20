@@ -9,8 +9,7 @@ from ctdna_bert import __version__
 
 # Imports are deferred so help and planning also work in the core installation.
 COMMANDS = {
-    "build-dataset": ("ctdna_bert.readprep.cli", "main", None, "Build read datasets from BAM or prepared tables"),
-    "build-mhapx": ("ctdna_bert.readprep.mhapx_cli", "main", None, "Build reference-based datasets from MHAPX haplotypes"),
+    "build-dataset": ("ctdna_bert.readprep.cli", "main", None, "Read BAM, MHAPX or prepared tables into model datasets"),
     "mix-bams": ("ctdna_bert.bam.cli", "main", None, "Construct controlled BAM mixtures"),
     "separate-species": ("ctdna_bert.bam.separation_cli", "main", None, "Separate human/mouse BAM alignments of the same reads"),
     "filter-blacklist": ("ctdna_bert.genomics.cli", "main", None, "Filter BAM alignments using a BED blacklist"),

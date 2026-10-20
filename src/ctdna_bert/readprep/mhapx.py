@@ -65,7 +65,7 @@ def _extension_columns(fields: list[str], location: Path, line_number: int) -> t
     elif len(fields) == 10:
         layout, end_status = "v1", fields[9]
     else:
-        raise ValueError(f"{location}:{line_number}: eleven-column mHapX v2 input needs P/I/U boundary provenance "
+        raise ValueError(f"{location}:{line_number}: eleven-column MHAPX input needs P/I/U boundary provenance "
                          f"in column 10, got {fields[9]!r}")
     if end_status and not _is_pair(end_status, END_STATUS_CLASSES):
         raise ValueError(f"{location}:{line_number}: RRBS end_status must be a left/right E/N/NA pair, got {end_status!r}")
@@ -73,7 +73,7 @@ def _extension_columns(fields: list[str], location: Path, line_number: int) -> t
 
 
 def iter_mhapx_entries(path: str | Path) -> Iterator[MhapxEntry]:
-    """Read CpG calls, counts, fragment offsets and mHapX v1/v2 annotation columns."""
+    """Read CpG calls, counts, fragment offsets and optional MHAPX annotations."""
     location = Path(path)
     opener = gzip.open if location.suffix.lower() == ".gz" else open
     with opener(location, "rt", encoding="utf-8-sig") as handle:

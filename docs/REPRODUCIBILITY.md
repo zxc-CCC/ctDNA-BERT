@@ -29,7 +29,7 @@ Run manifests record dataset hashes, input identities, parameters and software v
 
 ## Read preparation
 
-BAM input requires a matching reference FASTA and Bismark XM methylation tags. Prepared tables accept sequence/methylation columns or a methylation-marked sequence. MHAPX input uses CpG calls and column offsets to reconstruct reference windows; see [MHAPX input](MHAPX_INPUT.md).
+BAM input requires a matching reference FASTA and Bismark XM methylation tags; see the [BAM input guide](BAM_INPUT.md) for filters and output fields. Prepared tables accept sequence/methylation columns or a methylation-marked sequence. Existing MHAPX files are read through `build-dataset --mhapx`, using CpG calls and column offsets to reconstruct reference windows; see [MHAPX input format](MHAPX_INPUT.md).
 
 MAPQ, blacklist intervals, paired-read retention and non-CpG-call thresholds are explicit parameters. The `all` paired policy emits both primary mates with distinct `/1` and `/2` identifiers. Genomic coordinates and input identifiers remain metadata.
 

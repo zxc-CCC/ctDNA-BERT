@@ -4,7 +4,7 @@ type: software
 title: ctDNA-BERT
 authors:
   - name: ctDNA-BERT contributors
-version: 0.2.8
+version: 0.2.9
 license: MIT
 abstract: >-
   Software for paired methylation and fragment-end encoding, BERT training,

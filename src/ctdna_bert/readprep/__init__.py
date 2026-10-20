@@ -1,4 +1,4 @@
-"""Read-level dataset construction from BAM/CSV inputs to Arrow-ready rows."""
+"""Read BAM, MHAPX and prepared tables into encoded model datasets."""
 
 from ctdna_bert.readprep.arrow import ArrowDatasetWriter, HuggingFaceDatasetWriter, build_dataset_manifest
 from ctdna_bert.readprep.bismark import BismarkReadExtractor, iter_bismark_read_records

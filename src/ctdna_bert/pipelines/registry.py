@@ -36,7 +36,6 @@ PIPELINE_REGISTRY = {
         _spec('00_separate_species', 'Separate human and mouse alignment evidence', PipelineRole.PREPROCESSING),
         _spec('00_register_checkpoint', 'Register a checkpoint and its tokenizer', PipelineRole.UTILITY),
         _spec('00_build_read_dataset', 'Build paired BPE read datasets', PipelineRole.PREPROCESSING),
-        _spec('00_build_mhapx_dataset', 'Build datasets from MHAPX haplotypes', PipelineRole.PREPROCESSING),
         _spec('00_mix_bams', 'Construct controlled BAM mixtures', PipelineRole.PREPROCESSING),
         _spec('01_pretrain_mlm', 'Masked language-model pretraining', PipelineRole.TRAINING),
         _spec('02_finetune_tissue', 'Tissue versus haematopoietic fine-tuning', PipelineRole.TRAINING),

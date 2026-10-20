@@ -43,7 +43,7 @@ class InstallableCliTests(unittest.TestCase):
                 self.assertFalse(report["inputs_checked"])
 
     def test_subcommand_help_and_nontraining_dispatch(self):
-        commands = ["build-dataset", "build-mhapx", "mix-bams", "separate-species", "filter-blacklist", "register-checkpoint",
+        commands = ["build-dataset", "mix-bams", "separate-species", "filter-blacklist", "register-checkpoint",
                     "score", "aggregate", "stage-i", "benchmark", "attention"]
         for command in commands:
             with self.subTest(command=command):
@@ -71,6 +71,29 @@ class InstallableCliTests(unittest.TestCase):
         self.assertEqual(report["parameters"]["config"], "my configs/classifier.json")
         self.assertIsNone(json.loads(self.run_cli("score", "--dry-run").stdout)["parameters"]["checkpoint"])
         self.assertEqual(self.run_cli("register-checkpoint", "--output-dir", "unused").returncode, 2)
+
+    def test_existing_mhapx_input_builds_encoded_dataset_without_rewriting_inputs(self):
+        try:
+            import pyarrow.ipc
+            import pysam  # noqa: F401
+        except ModuleNotFoundError:
+            self.skipTest("pyarrow and pysam are required for input-format integration")
+
+        examples = ROOT / "examples/mhapx"
+        inputs = [examples / name for name in ("records_v2.mhapx", "reference.fa", "reference.fa.fai")]
+        original = {path: path.read_bytes() for path in inputs}
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary) / "dataset"
+            result = self.run_cli("build-dataset", "--mhapx", str(inputs[0]),
+                                  "--reference-fasta", str(inputs[1]),
+                                  "--mhapx-coordinates", "one-based-inclusive",
+                                  "--sample-id", "example", "--output-dir", str(output))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout)["row_count"], 5)
+            with pyarrow.ipc.open_file(output / "train.arrow") as reader:
+                self.assertEqual(reader.read_all().num_rows, 5)
+            self.assertEqual({path.name for path in output.iterdir()}, {"train.arrow", "train.manifest.json"})
+            self.assertEqual({path: path.read_bytes() for path in inputs}, original)
 
     def test_resource_export_copies_originals_and_protects_existing_outputs(self):
         with tempfile.TemporaryDirectory() as temporary:

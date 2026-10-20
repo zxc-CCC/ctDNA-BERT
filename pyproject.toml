@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ctdna-bert"
-version = "0.2.8"
+version = "0.2.9"
 description = "ctDNA-BERT read preparation, controlled BAM mixtures and methylation-aware model components"
 readme = "README.md"
 license = "MIT"

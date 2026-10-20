@@ -24,7 +24,7 @@ python -m build --outdir dist/pip
 Then install the generated wheel:
 
 ```bash
-python -m pip install './dist/pip/ctdna_bert-0.2.8-py3-none-any.whl[all]'
+python -m pip install './dist/pip/ctdna_bert-0.2.9-py3-none-any.whl[all]'
 ```
 
 The same command accepts a downloaded wheel by replacing the path with its local filename. See [distribution files](../packaging/DISTRIBUTIONS.md) for the package layout.
@@ -83,7 +83,6 @@ Resource export creates a new directory containing `tokenizer/` and the architec
 | Command | Source-checkout equivalent |
 | --- | --- |
 | `ctdna-bert build-dataset` | `00_build_read_dataset.py` |
-| `ctdna-bert build-mhapx` | `00_build_mhapx_dataset.py` |
 | `ctdna-bert mix-bams` | `00_mix_bams.py` |
 | `ctdna-bert separate-species` | `00_separate_species.py` |
 | `ctdna-bert filter-blacklist` | `00_filter_genome_blacklist.py` |

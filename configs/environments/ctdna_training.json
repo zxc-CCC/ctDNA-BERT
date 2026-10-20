@@ -12,7 +12,6 @@
   "entrypoints": {
     "separate_species": "pipelines/00_separate_species.py",
     "build_dataset": "pipelines/00_build_read_dataset.py",
-    "build_mhapx": "pipelines/00_build_mhapx_dataset.py",
     "train_mlm": "pipelines/01_pretrain_mlm.py",
     "train_tissue": "pipelines/02_finetune_tissue.py",
     "finetune_xenograft": "pipelines/03_finetune_xenograft.py",

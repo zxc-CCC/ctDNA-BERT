@@ -17,7 +17,7 @@ from ctdna_bert.readprep.validation import validate_integer, validate_label_map
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Build ctDNA-BERT Arrow datasets from BAM, MHAPX or read tables.")
+    parser = argparse.ArgumentParser(description="Read BAM, MHAPX or read tables and write encoded model datasets.")
     parser.add_argument(
         "--config", type=Path,
         help="Pipeline JSON supplying read_max_length and read_dataset_builder defaults; CLI options take precedence. "
@@ -29,7 +29,9 @@ def build_parser() -> argparse.ArgumentParser:
         "--records-csv", type=Path, help="Prepared read table with sequence/methylation or modified_seq."
     )
     inputs.add_argument("--bam", type=Path, help="Bismark BAM input. Requires pysam and --reference-fasta.")
-    inputs.add_argument("--mhapx", type=Path, help="Tab-separated .mhapx[.gz] haplotypes; requires indexed reference FASTA.")
+    inputs.add_argument("--mhapx", type=Path,
+                        help="Existing .mhapx[.gz] input file; encoded output is Arrow or a HuggingFace Dataset. "
+                             "Requires indexed reference FASTA.")
     parser.add_argument("--mhapx-coordinates", choices=("one-based-inclusive", "zero-based-inclusive"),
                         help="Required for MHAPX: coordinate convention of the first/last CpG cytosines.")
     parser.add_argument("--mhapx-bounds", type=Path,

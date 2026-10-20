@@ -51,7 +51,6 @@
     "00_separate_species",
     "00_filter_genome_blacklist",
     "00_build_read_dataset",
-    "00_build_mhapx_dataset",
     "01_pretrain_mlm",
     "02_finetune_tissue",
     "03_finetune_xenograft",
