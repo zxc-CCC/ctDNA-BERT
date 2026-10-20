@@ -47,7 +47,7 @@ Training parameters include the initialization checkpoint, tokenizer, model dime
 
 ## Analysis outputs
 
-Aggregation writes per-sample means, threshold-positive fractions and rank-based summaries from read scores. Sample classification defaults to fixed class-balanced LR with `C=0.3` and five stratified folds. Stratification uses distinct patients; preprocessing is fitted within each training fold. Mixture benchmarking compares supplied estimates with realized fractions. Attention export writes model attention tensors and token/read/layer summaries. See [workflow interfaces](CODE_ORGANIZATION.md) for the input schemas and output files.
+Aggregation writes per-sample means, threshold-positive fractions and rank-based summaries from read scores. Sample classification defaults to fixed class-balanced LR with `C=0.3` and five stratified folds. Stratification uses distinct patients; preprocessing is fitted within each training fold. Mixture benchmarking compares supplied estimates with realized fractions. Attention export writes token-level, read-category and layer-summary CSV tables. See [workflow interfaces](CODE_ORGANIZATION.md) for the input schemas and output files.
 
 ## Automated checks
 

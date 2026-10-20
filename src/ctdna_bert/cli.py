@@ -4,36 +4,70 @@ from __future__ import annotations
 
 import argparse
 import importlib
+import sys
 
 from ctdna_bert import __version__
+from ctdna_bert.terminal import OVERVIEW, TAGLINE, logo_text
 
 # Imports are deferred so help and planning also work in the core installation.
 COMMANDS = {
-    "build-dataset": ("ctdna_bert.readprep.cli", "main", None, "Read BAM, MHAPX or prepared tables into model datasets"),
-    "mix-bams": ("ctdna_bert.bam.cli", "main", None, "Construct controlled BAM mixtures"),
-    "separate-species": ("ctdna_bert.bam.separation_cli", "main", None, "Separate human/mouse BAM alignments of the same reads"),
-    "filter-blacklist": ("ctdna_bert.genomics.cli", "main", None, "Filter BAM alignments using a BED blacklist"),
-    "register-checkpoint": ("ctdna_bert.inference.registration", "main", None, "Register a selected model directory or file"),
-    "pretrain": ("ctdna_bert.training.cli", "main", "mlm", "Run masked language-model pretraining"),
-    "finetune-tissue": ("ctdna_bert.training.cli", "main", "tissue", "Fine-tune the tissue read classifier"),
-    "finetune-xenograft": ("ctdna_bert.training.cli", "main", "xenograft", "Fine-tune the xenograft read classifier"),
-    "score": ("ctdna_bert.inference.cli", "main", None, "Score reads with a frozen local checkpoint"),
-    "aggregate": ("ctdna_bert.analysis.cli", "main_for_analysis", "05_aggregate_samples", "Summarize sample read scores"),
-    "stage-i": ("ctdna_bert.analysis.cli", "main_for_analysis", "06_run_stage_i", "Run patient-grouped sample classification"),
-    "benchmark": ("ctdna_bert.analysis.cli", "main_for_analysis", "07_benchmark_mixtures", "Evaluate mixture estimates"),
-    "attention": ("ctdna_bert.analysis.cli", "main_for_analysis", "08_interpret_attention", "Export checkpoint attentions"),
+    "build-dataset": ("ctdna_bert.readprep.cli", "main", None, "Encode BAM, MHAPX or read tables as Arrow/HF datasets"),
+    "mix-bams": ("ctdna_bert.bam.cli", "main", None, "Subsample BAM sources and record realized mixture counts"),
+    "separate-species": ("ctdna_bert.bam.separation_cli", "main", None, "Compare human/mouse alignments and write separated BAMs"),
+    "filter-blacklist": ("ctdna_bert.genomics.cli", "main", None, "Remove BED-overlapping alignments and write a filtered BAM"),
+    "register-checkpoint": ("ctdna_bert.inference.registration", "main", None, "Validate and copy a selected checkpoint with its tokenizer"),
+    "pretrain": ("ctdna_bert.training.cli", "main", "mlm", "Train masked-language BERT on encoded read datasets"),
+    "finetune-tissue": ("ctdna_bert.training.cli", "main", "tissue", "Fine-tune a binary tissue classifier from a local checkpoint"),
+    "finetune-xenograft": ("ctdna_bert.training.cli", "main", "xenograft", "Fine-tune a binary xenograft classifier from a local checkpoint"),
+    "score": ("ctdna_bert.inference.cli", "main", None, "Write read probabilities for an exact saved class name"),
+    "aggregate": ("ctdna_bert.analysis.cli", "main_for_analysis", "05_aggregate_samples", "Write sample means, positive fractions and ranked summaries"),
+    "stage-i": ("ctdna_bert.analysis.cli", "main_for_analysis", "06_run_stage_i", "Fit patient-grouped classifiers and export OOF predictions"),
+    "benchmark": ("ctdna_bert.analysis.cli", "main_for_analysis", "07_benchmark_mixtures", "Compare estimates with realized fractions using R2/MSE/MAE"),
+    "attention": ("ctdna_bert.analysis.cli", "main_for_analysis", "08_interpret_attention", "Export token/read/layer attention summaries from a checkpoint"),
     "resources": ("ctdna_bert.resources", "main", None, "Show or export the bundled tokenizer and configuration"),
     "demo": ("ctdna_bert.demo", "main", None, "Run the offline synthetic workflow"),
 }
 
 
+class _TerminalParser(argparse.ArgumentParser):
+    def __init__(self, *args, show_logo: bool, ascii_only: bool, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.show_logo = show_logo
+        self.ascii_only = ascii_only
+
+    def print_help(self, file=None):
+        stream = file if file is not None else sys.stdout
+        if self.show_logo:
+            self._print_message(logo_text(ascii_only=self.ascii_only, stream=stream) + "\n\n", stream)
+        super().print_help(stream)
+
+
 def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(prog="ctdna-bert", description="ctDNA-BERT read preparation, training and analysis.")
+    arguments = list(sys.argv[1:] if argv is None else argv)
+    parser = _TerminalParser(
+        prog="ctdna-bert", show_logo="--no-logo" not in arguments, ascii_only="--ascii" in arguments,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        description=f"ctDNA-BERT {__version__}\n{TAGLINE}\n\n{OVERVIEW}",
+        epilog="Examples:\n  ctdna-bert demo --output-dir outputs/synthetic_smoke\n"
+               "  ctdna-bert build-dataset --help\n  ctdna-bert score --help\n\n"
+               "Run ctdna-bert COMMAND --help for workflow arguments.",
+    )
     parser.add_argument("--version", action="version", version=f"ctdna-bert {__version__}")
-    subparsers = parser.add_subparsers(dest="command", metavar="COMMAND")
+    branding = parser.add_mutually_exclusive_group()
+    branding.add_argument("--logo", action="store_true", help="Show only the terminal logo and version, then exit.")
+    branding.add_argument("--no-logo", action="store_true", help="Hide the logo in the top-level help page.")
+    parser.add_argument("--ascii", action="store_true", help="Render the logo with ASCII characters.")
+    subparsers = parser.add_subparsers(dest="command", metavar="COMMAND", title="Workflows",
+                                      parser_class=argparse.ArgumentParser)
     for command, (_, _, _, description) in COMMANDS.items():
         subparsers.add_parser(command, help=description, add_help=False)
-    args, remaining = parser.parse_known_args(argv)
+    args, remaining = parser.parse_known_args(arguments)
+    if args.logo:
+        if args.command is not None or remaining:
+            parser.error("--logo is a standalone display option; run workflows separately")
+        print(logo_text(ascii_only=args.ascii))
+        print(f"\nctDNA-BERT {__version__}\n{TAGLINE}")
+        return
     if args.command is None:
         if remaining:
             parser.error("unrecognized arguments: " + " ".join(remaining))

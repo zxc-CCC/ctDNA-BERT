@@ -1,6 +1,6 @@
 # Installation and local packaging
 
-The distribution name is `ctdna-bert`, the Python import is `ctdna_bert` and the installed command is `ctdna-bert`. This document covers source installation, local wheels and the local Conda channel.
+The distribution name is `ctdna-bert`, the Python import is `ctdna_bert` and the installed command is `ctdna-bert`. This document covers pip installation and the local Conda/mamba package channel.
 
 ## pip
 
@@ -14,8 +14,6 @@ Use `python -m pip install '.[all]'` for a non-editable source installation, or 
 
 The source checkout does not include `dist/`. To install a local wheel, first build the wheel and source distribution:
 
-To build the wheel and source distribution locally:
-
 ```bash
 python -m pip install build
 python -m build --outdir dist/pip
@@ -24,12 +22,12 @@ python -m build --outdir dist/pip
 Then install the generated wheel:
 
 ```bash
-python -m pip install './dist/pip/ctdna_bert-0.2.9-py3-none-any.whl[all]'
+python -m pip install './dist/pip/ctdna_bert-0.2.10-py3-none-any.whl[all]'
 ```
 
 The same command accepts a downloaded wheel by replacing the path with its local filename. See [distribution files](../packaging/DISTRIBUTIONS.md) for the package layout.
 
-## Conda
+## Conda and mamba
 
 The source checkout includes an environment specification that does not require a local package channel:
 
@@ -70,15 +68,32 @@ conda activate ctDNA-BERT-package
 
 Replace `ctdna-bert-full` with `ctdna-bert` for the core. The local-channel method lets Conda resolve dependencies. A direct local archive installation is intended for an environment whose dependencies are already present. Python code is packaged as noarch; external dependencies still require builds for the chosen platform. Local installation checks use macOS arm64; other platforms require their own validation.
 
+### Install with mamba
+
+After building or obtaining the indexed local channel described above, mamba can install the same Conda packages:
+
+```bash
+mamba create -n ctDNA-BERT-package --override-channels \
+  -c "file://$PWD/dist/conda" -c pytorch -c conda-forge -c bioconda \
+  python=3.9 ctdna-bert-full
+mamba run -n ctDNA-BERT-package ctdna-bert
+```
+
+`mamba run` launches the command inside the selected environment. A configured shell can also activate the environment before running `ctdna-bert`. See the [Mamba user guide](https://mamba.readthedocs.io/en/latest/user_guide/mamba.html).
+
 ## Running the installed workflows
 
 ```bash
+ctdna-bert
+ctdna-bert --logo
 ctdna-bert --version
 ctdna-bert resources --output-dir local_resources
 ctdna-bert demo --output-dir outputs/synthetic_smoke
 ```
 
 Resource export creates a new directory containing `tokenizer/` and the architecture template `models/bert_base.json`. It does not select a trained checkpoint or define output classes. Existing output directories are protected. Model weights remain separate and restricted; access instructions will be announced with the release.
+
+Launching `ctdna-bert` or `ctdna-bert --help` displays the logo, installed version, feature overview and workflow list. `--logo` prints only the logo and version. `--ascii` requests an ASCII logo, and `--no-logo` hides it. These display options apply to the top-level interface; workflow commands keep their usual JSON/result output. See [terminal options](CLI.md).
 
 | Command | Source-checkout equivalent |
 | --- | --- |

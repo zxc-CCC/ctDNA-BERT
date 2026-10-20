@@ -36,6 +36,8 @@ outputs:
         - ctdna_bert.cli
       commands:
         - ctdna-bert --version
+        - ctdna-bert --logo
+        - ctdna-bert --ascii --logo
         - ctdna-bert resources
         - ctdna-bert pretrain --dry-run
         - ctdna-bert build-dataset --dry-run
