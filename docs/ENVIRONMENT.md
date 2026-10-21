@@ -26,4 +26,6 @@ Use safetensors with the reference runtime. Bin-only inputs are rejected before 
 
 The source interface supports Python >=3.9. Model workflows require Transformers 4.41.1 and tokenizers 0.19.x. NumPy is constrained below 2 for compatibility with the PyTorch 1.13 runtime.
 
+PyArrow is constrained below 26 to retain NumPy 1.x compatibility. [PyArrow 26 requires NumPy 2.x](https://arrow.apache.org/blog/2026/10/08/26.0.0-release/). The reference environment remains on PyArrow 19.0.0.
+
 Samtools is a separate executable required by the BAM mixture workflow. The reference version is samtools 1.24. Its version is recorded by each mixing run.
