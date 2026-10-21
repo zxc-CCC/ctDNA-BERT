@@ -1,6 +1,6 @@
 # BAM input and processing
 
-`ctdna-bert build-dataset --bam PATH` reads an aligned Bismark BAM with per-read `XM` methylation tags and a matching reference FASTA. It extracts reference-aligned sequence and CpG states, constructs paired body/terminal inputs and writes encoded model datasets.
+`python ctdna-bert build-dataset --bam PATH` reads an aligned Bismark BAM with per-read `XM` methylation tags and a matching reference FASTA. It extracts reference-aligned sequence and CpG states, constructs paired body/terminal inputs and writes encoded model datasets.
 
 ## Input requirements
 
@@ -30,7 +30,7 @@ Each retained paired-end alignment produces a separate row with `/1` or `/2` app
 ## Build a dataset
 
 ```bash
-ctdna-bert build-dataset \
+python ctdna-bert build-dataset \
   --bam sample_A.bam --reference-fasta reference.fa \
   --sample-id sample_A --min-mapq 20 --min-cpgs 1 \
   --paired-policy all --tokenizer /path/to/matching_tokenizer \
@@ -66,7 +66,7 @@ The command-line options take precedence over pipeline configuration defaults. I
 For separately aligned human and mouse BAMs of the same library:
 
 ```bash
-ctdna-bert separate-species \
+python ctdna-bert separate-species \
   --human-bam sample_human.bam --mouse-bam sample_mouse.bam \
   --human-reference human.fa --mouse-reference mouse.fa --bisulfite \
   --output-dir outputs/sample_A_species
@@ -81,12 +81,12 @@ Blacklist filtering is available directly through `build-dataset --blacklist-bed
 After registering a compatible local checkpoint:
 
 ```bash
-ctdna-bert score \
+python ctdna-bert score \
   --dataset outputs/read_datasets/sample_A/train.arrow \
   --checkpoint outputs/registered_model --score-class CLASS_NAME \
   --output-csv outputs/sample_A_scores.csv
 
-ctdna-bert aggregate \
+python ctdna-bert aggregate \
   --predictions outputs/sample_A_scores.csv --top-fraction 0.05 \
   --output-dir outputs/sample_summaries
 ```

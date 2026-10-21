@@ -7,7 +7,7 @@ The model path is an explicit user input. There is no default checkpoint, requir
 Select a local Transformers `save_pretrained` directory containing `config.json` and a complete BERT classification weight set:
 
 ```bash
-ctdna-bert register-checkpoint \
+python ctdna-bert register-checkpoint \
   --checkpoint /path/to/my_model \
   --tokenizer /path/to/my_tokenizer \
   --output-dir outputs/my_registered_model
@@ -20,14 +20,14 @@ Use the complete directory for sharded checkpoints, including its shard index an
 A complete unsharded `.safetensors` file can have any basename. PyTorch `.bin` state dictionaries are accepted only when torch >=2.6 is installed:
 
 ```bash
-ctdna-bert register-checkpoint \
+python ctdna-bert register-checkpoint \
   --checkpoint /path/to/my_weights.safetensors \
   --config /path/to/my_saved_config.json \
   --tokenizer /path/to/my_tokenizer \
   --output-dir outputs/my_registered_model
 ```
 
-If `--config` is omitted, registration looks for `config.json` beside the selected file. The configuration must belong to those trained weights, identify standard `BertForSequenceClassification`, and retain consistent binary `label2id` and `id2label` mappings. The architecture template bundled with this package is not a replacement for that saved configuration. The pinned torch 1.13.0 environment rejects single bin files and bin-only directories before creating registration output. Safetensors is the supported format in that environment. A directory with both formats uses the standard safetensors checkpoint.
+If `--config` is omitted, registration looks for `config.json` beside the selected file. The configuration must belong to those trained weights, identify standard `BertForSequenceClassification`, and retain consistent binary `label2id` and `id2label` mappings. The architecture template included in this repository is not a replacement for that saved configuration. The pinned torch 1.13.0 environment rejects single bin files and bin-only directories before creating registration output. Safetensors is the supported format in that environment. A directory with both formats uses the standard safetensors checkpoint.
 
 Registration copies the chosen file to the standard Transformers filename without changing its bytes, adds the tokenizer identity to the copied configuration, and records the original file/configuration hashes and filename mapping in `registration_manifest.json`. The source remains unchanged. If `--tokenizer` is omitted, the bundled tokenizer is selected and checked against the model vocabulary, padding ID and any saved tokenizer fingerprint. Use the tokenizer that produced the model's training inputs.
 
@@ -40,14 +40,14 @@ An optional `--reference-config PATH` performs an exact structure/class-map comp
 Use the registered directory for inference:
 
 ```bash
-ctdna-bert score \
+python ctdna-bert score \
   --checkpoint outputs/my_registered_model \
   --dataset /path/to/reads.arrow \
   --score-class CLASS_NAME \
   --output-csv outputs/read_scores.csv
 ```
 
-Replace `CLASS_NAME` with an exact saved class name. Registration reports the saved `label2id` mapping. Labels are not renamed and no class is assumed positive automatically. The tokenizer defaults to the registered model directory. `ctdna-bert attention` accepts that same directory through `--checkpoint`. A directory already containing a matching tokenizer fingerprint may be supplied directly to either workflow.
+Replace `CLASS_NAME` with an exact saved class name. Registration reports the saved `label2id` mapping. Labels are not renamed and no class is assumed positive automatically. The tokenizer defaults to the registered model directory. `python ctdna-bert attention` accepts that same directory through `--checkpoint`. A directory already containing a matching tokenizer fingerprint may be supplied directly to either workflow.
 
 Both Python and CLI interfaces accept an explicit model path. For single-file registration in Python:
 
@@ -64,4 +64,4 @@ register_checkpoint(
 
 ## Bundled configuration
 
-`configs/models/bert_base.json` only defines an architecture for MLM initialization. It does not identify a trained model, prescribe output classes or select weights. `ctdna-bert resources` reports `checkpoint: null` and `model_config_role: architecture_template`; resource export includes the template and tokenizer, without weights.
+`configs/models/bert_base.json` only defines an architecture for MLM initialization. It does not identify a trained model, prescribe output classes or select weights. `python ctdna-bert resources` reports `checkpoint: null` and `model_config_role: architecture_template`; resource export includes the template and tokenizer, without weights.

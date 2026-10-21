@@ -1,4 +1,4 @@
-"""Locate or export the tokenizer and configuration included in the installation."""
+"""Locate or export the tokenizer and configuration included in the repository."""
 
 from __future__ import annotations
 
@@ -6,7 +6,6 @@ import argparse
 import json
 import os
 import shutil
-import sys
 from pathlib import Path
 
 from ctdna_bert.methylation.subword import default_tokenizer_path
@@ -14,16 +13,14 @@ from ctdna_bert.methylation.subword import default_tokenizer_path
 
 def default_model_config_path() -> Path:
     checkout = Path(__file__).resolve().parents[2] / "configs" / "models" / "bert_base.json"
-    installed = Path(sys.prefix) / "share" / "ctdna-bert" / "models" / "bert_base.json"
-    for candidate in (checkout, installed):
-        if candidate.is_file():
-            return candidate
+    if checkout.is_file():
+        return checkout
     raise FileNotFoundError("The bundled model configuration was not found")
 
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, help="Export a copy to a new directory; otherwise print installed paths.")
+    parser.add_argument("--output-dir", type=Path, help="Export a copy to a new directory; otherwise print source paths.")
     args = parser.parse_args(argv)
     try:
         tokenizer = default_tokenizer_path()

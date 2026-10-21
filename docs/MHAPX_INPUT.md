@@ -1,8 +1,8 @@
 # MHAPX input format
 
-`ctdna-bert build-dataset --mhapx PATH` reads an existing tab-separated `.mhapx` or gzip/BGZF-compressed `.mhapx.gz` file. It combines the input CpG calls with a matching indexed reference FASTA and writes an encoded Arrow IPC or HuggingFace dataset.
+`python ctdna-bert build-dataset --mhapx PATH` reads an existing tab-separated `.mhapx` or gzip/BGZF-compressed `.mhapx.gz` file. It combines the input CpG calls with a matching indexed reference FASTA and writes an encoded Arrow IPC or HuggingFace dataset.
 
-Install the required input dependencies with `python -m pip install '.[bio,data]'` from the repository root.
+This input path requires pysam, PyArrow, NumPy and tokenizers. See [runtime requirements](ENVIRONMENT.md) for versions.
 
 ## Required columns
 
@@ -49,7 +49,7 @@ The corresponding output fields are `mhapx_layout`, `mhapx_record_status`, `mhap
 ## Build a model-input dataset
 
 ```bash
-ctdna-bert build-dataset \
+python ctdna-bert build-dataset \
   --mhapx sample_A.mhapx.gz --reference-fasta reference.fa \
   --mhapx-coordinates one-based-inclusive --sample-id sample_A \
   --tokenizer /path/to/matching_tokenizer \
@@ -75,7 +75,7 @@ By default, sidecar intervals containing extra uncalled CpGs are rejected. `--mh
 ## Synthetic input example
 
 ```bash
-ctdna-bert build-dataset \
+python ctdna-bert build-dataset \
   --mhapx examples/mhapx/records.mhapx --reference-fasta examples/mhapx/reference.fa \
   --mhapx-coordinates one-based-inclusive \
   --sample-id example --output-dir outputs/mhapx_example

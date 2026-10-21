@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import sys
 from functools import lru_cache
 from pathlib import Path
 from typing import Mapping
@@ -20,11 +19,9 @@ def tokenizer_fingerprint(backend_json: str, control_ids: Mapping[str, int]) -> 
 
 def default_tokenizer_path() -> Path:
     checkout = Path(__file__).resolve().parents[3] / "resources" / "tokenizer"
-    installed = Path(sys.prefix) / "share" / "ctdna-bert" / "tokenizer"
-    for candidate in (checkout, installed):
-        if (candidate / "tokenizer.json").is_file():
-            return candidate
-    raise FileNotFoundError("The packaged tokenizer was not found; provide --tokenizer with a local tokenizer directory")
+    if (checkout / "tokenizer.json").is_file():
+        return checkout
+    raise FileNotFoundError("The repository tokenizer was not found; provide --tokenizer with a local tokenizer directory")
 
 
 class SubwordReadTokenizer:

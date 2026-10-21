@@ -13,8 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class TerminalInterfaceTests(unittest.TestCase):
     def run_cli(self, *arguments, output_encoding="utf-8"):
-        environment = {**os.environ, "PYTHONPATH": str(ROOT / "src"), "PYTHONIOENCODING": output_encoding}
-        return subprocess.run([sys.executable, "-B", "-m", "ctdna_bert", *arguments],
+        environment = {**os.environ, "PYTHONIOENCODING": output_encoding}
+        environment.pop("PYTHONPATH", None)
+        return subprocess.run([sys.executable, "-B", str(ROOT / "ctdna-bert"), *arguments],
                               cwd=tempfile.gettempdir(), env=environment, capture_output=True, encoding="utf-8")
 
     def test_logo_is_available_in_help_and_as_a_standalone_display(self):

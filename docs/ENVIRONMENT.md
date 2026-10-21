@@ -20,12 +20,10 @@ The reference Linux runtime uses the following versions:
 | Accelerate | 0.34.2 |
 | huggingface-hub | 0.34.4 |
 
-`requirements-testing.txt` pins Python dependencies and test/build tools. `environment.yml` creates a Python 3.9 environment. On macOS, use the platform-native PyTorch 1.13.0 build. Linux CUDA execution requires the CUDA 11.6 build and a compatible NVIDIA driver; see the [PyTorch installation instructions](https://pytorch.org/get-started/previous-versions/).
-
-The Conda specification installs the platform-specific PyTorch 1.13.0 build before installing the Python requirements.
+`requirements.txt` lists supported workflow dependencies. `requirements-testing.txt` pins the Python 3.9 reference dependencies and test tools. Use an existing Python environment containing the dependencies required by the selected workflow. On macOS, use the platform-native PyTorch 1.13.0 build. Linux CUDA execution requires the CUDA 11.6 build and a compatible NVIDIA driver; see the [PyTorch version guide](https://pytorch.org/get-started/previous-versions/).
 
 Use safetensors with the reference runtime. Bin-only inputs are rejected before registration under PyTorch <2.6. The project does not bypass safe-loading restrictions. Directory and single-file registration preserve weight bytes and the saved class mapping.
 
-The package supports Python >=3.9. Its model extras select Transformers 4.41.1 and tokenizers 0.19.x, and constrain NumPy below 2 for the PyTorch 1.13 runtime.
+The source interface supports Python >=3.9. Model workflows require Transformers 4.41.1 and tokenizers 0.19.x. NumPy is constrained below 2 for compatibility with the PyTorch 1.13 runtime.
 
-Samtools is a separate executable required by the BAM mixture workflow. The local environment specification selects samtools 1.24. Its version is recorded by each mixing run.
+Samtools is a separate executable required by the BAM mixture workflow. The reference version is samtools 1.24. Its version is recorded by each mixing run.

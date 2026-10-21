@@ -1,8 +1,8 @@
 # Executable workflow interfaces
 
-All numbered commands accept `--help` and `--dry-run`; normal execution requires their stated local inputs. `pipelines/_bootstrap.py` enables source-checkout use before installation. The registry lists the runnable commands without site-specific paths.
+All numbered commands accept `--help` and `--dry-run`; normal execution requires their stated local inputs. `pipelines/_bootstrap.py` adds the source directory for the numbered scripts. The registry lists the runnable commands without site-specific paths.
 
-Installed packages expose the same workflows through `ctdna-bert` and `python -m ctdna_bert`. The CLI defers workflow imports, exports bundled resources through `resources`, and includes the offline example through `demo`. See [installation](INSTALLATION.md) for the command mapping and pip/Conda build instructions.
+The root launcher exposes these workflows through `python ctdna-bert COMMAND`. It finds the source directory independently of the calling directory. The CLI defers workflow imports, exports bundled resources through `resources`, and includes the offline example through `demo`. See [running from source](SOURCE_USAGE.md) for the command mapping.
 
 ## Preparation
 
@@ -35,8 +35,8 @@ Training requires train/evaluation inputs and a sample manifest. A supervision t
 
 `analysis/attention.py` loads a local frozen checkpoint with eager attention and exports token-level, read-category and layer summaries. It excludes control/padding positions while retaining MG/GM. Each read contributes its head/pair average before the across-read summary. Categories are methylation-bearing pairs, mixed pairs and sequence-only pairs. Attention is descriptive; these exports do not infer binding, mechanisms or significance by themselves.
 
-## Resources and package layout
+## Resources and source layout
 
-`resources/tokenizer/` contains the supplied BPE files. `configs/models/bert_base.json` is an architecture template without class names or a trained-model identity. No checkpoint is selected by default. `environment.yml` and `requirements-testing.txt` describe local testing. `examples/run_smoke.py` generates a complete small synthetic exercise and validates its structural outputs.
+`resources/tokenizer/` contains the supplied BPE files. `configs/models/bert_base.json` is an architecture template without class names or a trained-model identity. No checkpoint is selected by default. `requirements.txt` lists workflow dependencies and `requirements-testing.txt` records the reference test runtime. `examples/run_smoke.py` generates a complete small synthetic exercise and validates its structural outputs.
 
-Numbered model workflows use Transformers. The existing native-model API remains available for component tests and compatibility; optional auxiliary features are disabled by default. Weights, participant data, generated datasets, runtime manifests and results are kept outside source distributions.
+Numbered model workflows use Transformers. The existing native-model API remains available for component tests and compatibility; optional auxiliary features are disabled by default. Weights, participant data, generated datasets, runtime manifests and results are kept outside the source checkout.

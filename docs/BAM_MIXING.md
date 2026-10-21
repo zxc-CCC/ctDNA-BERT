@@ -4,11 +4,11 @@
 
 ```bash
 python pipelines/00_mix_bams.py --help
-ctdna-mix-bams --help
+python ctdna-bert mix-bams --help
 bash scripts/downSampleBamMix_target_total_3KMreads.sh --help
 ```
 
-The shell interface accepts `PREFIX REPLICATES OUTPUT_DIR RATIO1 BAM1 RATIO2 BAM2 ...` followed by optional long options. It delegates to the same Python implementation as `ctdna-mix-bams`. Set `PYTHON=/path/to/python` for the wrapper if `python3` is older than 3.9. Set `SAMTOOLS` or use `--samtools` to select the external executable. At least two named sources are required; a source may have proportion zero.
+The shell interface accepts `PREFIX REPLICATES OUTPUT_DIR RATIO1 BAM1 RATIO2 BAM2 ...` followed by optional long options. It delegates to the same Python implementation as `python ctdna-bert mix-bams`. Set `PYTHON=/path/to/python` for the wrapper if `python3` is older than 3.9. Set `SAMTOOLS` or use `--samtools` to select the external executable. At least two named sources are required; a source may have proportion zero.
 
 ## Sampling and counting
 
@@ -55,7 +55,7 @@ sbatch --partition=fat slurm/mix_bams.sbatch \
   tumor10 3 outputs/mixtures 0.10 tumor.bam 0.90 background.bam
 ```
 
-Adjust partition, memory and time for the site and data size. The template requests one task and eight CPUs, and forwards the allocated CPU count. Logs go to `ctdna_mixbam.JOBID.out/.err` in the submission directory. Use absolute inputs/outputs or submit from the checkout; `CTDNA_BERT_ROOT` can override the checkout location. The template does not install dependencies or select a conda environment automatically.
+Adjust partition, memory and time for the site and data size. The template requests one task and eight CPUs, and forwards the allocated CPU count. Logs go to `ctdna_mixbam.JOBID.out/.err` in the submission directory. Use absolute inputs/outputs or submit from the checkout; `CTDNA_BERT_ROOT` can override the checkout location. The template uses the selected Python runtime and its existing dependencies.
 
 ## Command reference
 

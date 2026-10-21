@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 150" width="900" height="150" role="img" aria-label="ctDNA-BERT workflow: inputs, encode reads, train BERT, score reads, sample analysis">
+  <title>ctDNA-BERT workflow</title>
+  <circle cx="90.0" cy="42" r="34" fill="#f3f6fa" stroke="#d0d9e4" stroke-width="1.5"/>
+  <g fill="none" stroke="#1d3557" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M79.0,26 h15 l8,8 v24 h-23 z"/><path d="M94.0,26 v8 h8"/>
+    <path d="M73.0,32 v26 h19" stroke-opacity="0.55"/>
+    <path d="M84.0,43 h12 M84.0,49 h8" />
+  </g>
+  <text x="90.0" y="104" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1d3557">Inputs</text>
+  <text x="90.0" y="127" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#c0392b">BAM · MHAPX · table</text>
+  <line x1="136.0" y1="42" x2="220.0" y2="42" stroke="#9aa8b8" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M216.0,37 L224.0,42 L216.0,47" fill="none" stroke="#9aa8b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="270.0" cy="42" r="34" fill="#f3f6fa" stroke="#d0d9e4" stroke-width="1.5"/>
+  <g stroke-width="2.4" stroke-linejoin="round">
+    <rect x="249.0" y="29" width="12" height="11" rx="2.5" fill="none" stroke="#1d3557"/>
+    <rect x="264.0" y="29" width="12" height="11" rx="2.5" fill="#c0392b" stroke="#c0392b"/>
+    <rect x="279.0" y="29" width="12" height="11" rx="2.5" fill="none" stroke="#1d3557"/>
+    <rect x="249.0" y="45" width="12" height="11" rx="2.5" fill="none" stroke="#1d3557"/>
+    <rect x="264.0" y="45" width="12" height="11" rx="2.5" fill="none" stroke="#1d3557"/>
+    <rect x="279.0" y="45" width="12" height="11" rx="2.5" fill="#c0392b" fill-opacity="0.35" stroke="#c0392b"/>
+  </g>
+  <text x="270.0" y="104" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1d3557">Encode reads</text>
+  <text x="270.0" y="127" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#c0392b">build-dataset</text>
+  <line x1="316.0" y1="42" x2="400.0" y2="42" stroke="#9aa8b8" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M396.0,37 L404.0,42 L396.0,47" fill="none" stroke="#9aa8b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="450.0" cy="42" r="34" fill="#f3f6fa" stroke="#d0d9e4" stroke-width="1.5"/>
+  <g stroke="#1d3557" stroke-width="2"><line x1="438.0" y1="30" x2="462.0" y2="36"/><line x1="438.0" y1="30" x2="462.0" y2="48"/><line x1="438.0" y1="42" x2="462.0" y2="36"/><line x1="438.0" y1="42" x2="462.0" y2="48"/><line x1="438.0" y1="54" x2="462.0" y2="36"/><line x1="438.0" y1="54" x2="462.0" y2="48"/><circle cx="438.0" cy="30" r="4.2" fill="#f3f6fa"/><circle cx="438.0" cy="42" r="4.2" fill="#f3f6fa"/><circle cx="438.0" cy="54" r="4.2" fill="#f3f6fa"/><circle cx="462.0" cy="36" r="4.2" fill="#c0392b" stroke="#c0392b"/><circle cx="462.0" cy="48" r="4.2" fill="#c0392b" stroke="#c0392b"/></g>
+  <text x="450.0" y="104" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1d3557">Train BERT</text>
+  <text x="450.0" y="127" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#c0392b">pretrain · finetune</text>
+  <line x1="496.0" y1="42" x2="580.0" y2="42" stroke="#9aa8b8" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M576.0,37 L584.0,42 L576.0,47" fill="none" stroke="#9aa8b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="630.0" cy="42" r="34" fill="#f3f6fa" stroke="#d0d9e4" stroke-width="1.5"/>
+  <g><rect x="614.0" y="47" width="7" height="10" rx="1.5" fill="#1d3557" fill-opacity="0.75"/><rect x="624.0" y="39" width="7" height="18" rx="1.5" fill="#1d3557" fill-opacity="0.75"/><rect x="634.0" y="50" width="7" height="7" rx="1.5" fill="#1d3557" fill-opacity="0.75"/><rect x="644.0" y="31" width="7" height="26" rx="1.5" fill="#c0392b" fill-opacity="1"/><line x1="610.0" y1="58.5" x2="654.0" y2="58.5" stroke="#1d3557" stroke-width="2.2" stroke-linecap="round"/></g>
+  <text x="630.0" y="104" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1d3557">Score reads</text>
+  <text x="630.0" y="127" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#c0392b">register · score</text>
+  <line x1="676.0" y1="42" x2="760.0" y2="42" stroke="#9aa8b8" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M756.0,37 L764.0,42 L756.0,47" fill="none" stroke="#9aa8b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="810.0" cy="42" r="34" fill="#f3f6fa" stroke="#d0d9e4" stroke-width="1.5"/>
+  <g fill="none" stroke="#1d3557" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M791.0,26 v32 h38"/>
+    <path d="M796.0,50 C804.0,48 808.0,28 826.0,28" stroke="#c0392b"/>
+    <path d="M796.0,50 L826.0,28" stroke-dasharray="2 4" stroke-opacity="0.6"/>
+  </g>
+  <text x="810.0" y="104" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1d3557">Sample analysis</text>
+  <text x="810.0" y="127" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#c0392b">aggregate · stage-i</text>
+</svg>

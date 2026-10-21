@@ -1,9 +1,9 @@
 # Human/mouse read separation
 
-`ctdna-bert separate-species` contains a local implementation for human-graft/mouse-host PDX and CDX libraries. It accepts separate BAM alignments of the same sequencing reads to the two reference genomes. FASTQ alignment is performed before this command. Install the `bio` or `all` extra; this workflow requires pysam >=0.23.3 and does not require a separate species-classification executable.
+`python ctdna-bert separate-species` contains a local implementation for human-graft/mouse-host PDX and CDX libraries. It accepts separate BAM alignments of the same sequencing reads to the two reference genomes. FASTQ alignment is performed before this command. This workflow requires pysam >=0.23.3 and does not require a separate species-classification executable.
 
 ```bash
-ctdna-bert separate-species \
+python ctdna-bert separate-species \
   --human-bam sample_human.bam --mouse-bam sample_mouse.bam \
   --human-reference references/human.fa --mouse-reference references/mouse.fa \
   --bisulfite --mm-threshold 4 --unmapped-penalty 8 \
@@ -31,7 +31,7 @@ By default, mapped records require a nonnegative integer `NM` tag. Missing NM ta
 To recalculate NM, provide both matching indexed FASTAs and `--recalculate-nm`. `--bisulfite` also recalculates NM and ignores C-to-T differences for `XG:Z:CT` and G-to-A differences for `XG:Z:GA`. These tags describe the alignment context; the comparison uses the BAM's stored alignment-oriented sequence without an additional strand reversal. Other substitutions and indels remain penalized. Missing or unsupported XG tags cause an error in bisulfite mode. Recalculation affects the decision score and leaves the source NM/XM tags unchanged.
 
 ```bash
-ctdna-bert separate-species \
+python ctdna-bert separate-species \
   --human-bam sample_human.bam --mouse-bam sample_mouse.bam \
   --human-reference references/human.fa --mouse-reference references/mouse.fa \
   --bisulfite --output-dir outputs/sample_species_bs
@@ -47,4 +47,4 @@ The manifest records software versions, options, reference metadata, input file 
 
 Classification counts use query-name groups in the union of both inputs. BAM counts use alignment records. The human retained fraction is retained human alignment records divided by mapped primary records in the human input; the mouse fraction uses the corresponding mouse denominator. These fractions describe read retention, not biological tumour fractions.
 
-Pass `human.bam` to `ctdna-bert build-dataset` with the matching human FASTA.
+Pass `human.bam` to `python ctdna-bert build-dataset` with the matching human FASTA.

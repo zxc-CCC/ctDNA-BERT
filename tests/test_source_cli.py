@@ -1,6 +1,7 @@
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -14,11 +15,41 @@ from ctdna_bert.resources import main as resources_main
 ROOT = Path(__file__).resolve().parents[1]
 
 
-class InstallableCliTests(unittest.TestCase):
+class SourceCliTests(unittest.TestCase):
     def run_cli(self, *arguments):
-        environment = {**os.environ, "PYTHONPATH": str(ROOT / "src")}
-        return subprocess.run([sys.executable, "-m", "ctdna_bert", *arguments],
+        environment = dict(os.environ)
+        environment.pop("PYTHONPATH", None)
+        return subprocess.run([sys.executable, "-B", str(ROOT / "ctdna-bert"), *arguments],
                               cwd=tempfile.gettempdir(), env=environment, capture_output=True, text=True)
+
+    def test_extracted_checkout_runs_from_another_directory_without_site_packages(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            checkout = directory / "source checkout with spaces"
+            checkout.mkdir()
+            shutil.copy2(ROOT / "ctdna-bert", checkout / "ctdna-bert")
+            for name in ("src", "resources", "configs"):
+                shutil.copytree(ROOT / name, checkout / name, ignore=shutil.ignore_patterns("__pycache__"))
+            environment = dict(os.environ)
+            environment.pop("PYTHONPATH", None)
+            command = [sys.executable, "-S", "-B", str(checkout / "ctdna-bert")]
+            help_page = subprocess.run([*command, "--help"], cwd=directory, env=environment,
+                                       capture_output=True, text=True)
+            self.assertEqual(help_page.returncode, 0, help_page.stderr)
+            self.assertIn(f"ctDNA-BERT {__version__}", help_page.stdout)
+            self.assertIn("python ctdna-bert score --help", help_page.stdout)
+            resources = subprocess.run([*command, "resources"], cwd=directory, env=environment,
+                                       capture_output=True, text=True)
+            self.assertEqual(resources.returncode, 0, resources.stderr)
+            paths = json.loads(resources.stdout)
+            self.assertEqual(Path(paths["tokenizer"]).resolve(), (checkout / "resources/tokenizer").resolve())
+            self.assertEqual(Path(paths["model_config"]).resolve(), (checkout / "configs/models/bert_base.json").resolve())
+            shutil.rmtree(checkout / "resources/tokenizer")
+            missing = subprocess.run([*command, "resources"], cwd=directory, env=environment,
+                                     capture_output=True, text=True)
+            self.assertEqual(missing.returncode, 2)
+            self.assertEqual(missing.stdout, "")
+            self.assertIn("repository tokenizer was not found", missing.stderr)
 
     def test_version_help_and_unknown_command(self):
         result = self.run_cli("--version")

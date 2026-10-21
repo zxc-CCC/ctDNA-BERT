@@ -1,14 +1,14 @@
 # Offline synthetic example
 
-With the installed package and its full workflow dependencies:
+From the repository root, using a Python environment with the workflow dependencies:
 
 ```bash
-ctdna-bert demo --output-dir outputs/synthetic_smoke
+python ctdna-bert demo --output-dir outputs/synthetic_smoke
 ```
 
-The command creates its own small input data, a patient/library-disjoint split manifest and a tiny randomly initialized BERT configuration. The illustrative classes are `class_A=0` and `class_B=1`, without biological interpretation. It uses the packaged trained BPE tokenizer. No model or data download is performed. Use a new output directory for each run.
+The command creates its own small input data, a patient/library-disjoint split manifest and a tiny randomly initialized BERT configuration. The illustrative classes are `class_A=0` and `class_B=1`, without biological interpretation. It uses the repository BPE tokenizer. No model or data download is performed. Use a new output directory for each run.
 
-From a source checkout, `python examples/run_smoke.py` calls the same packaged example.
+From a source checkout, `python examples/run_smoke.py` calls the same example.
 
 Expected outputs are:
 

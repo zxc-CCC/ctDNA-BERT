@@ -1,4 +1,4 @@
-"""Installed command-line interface for the ctDNA-BERT workflows."""
+"""Source command-line interface for the ctDNA-BERT workflows."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import sys
 from ctdna_bert import __version__
 from ctdna_bert.terminal import OVERVIEW, TAGLINE, logo_text
 
-# Imports are deferred so help and planning also work in the core installation.
+# Imports are deferred so help and planning work without workflow dependencies.
 COMMANDS = {
     "build-dataset": ("ctdna_bert.readprep.cli", "main", None, "Encode BAM, MHAPX or read tables as Arrow/HF datasets"),
     "mix-bams": ("ctdna_bert.bam.cli", "main", None, "Subsample BAM sources and record realized mixture counts"),
@@ -45,12 +45,12 @@ class _TerminalParser(argparse.ArgumentParser):
 def main(argv: list[str] | None = None) -> None:
     arguments = list(sys.argv[1:] if argv is None else argv)
     parser = _TerminalParser(
-        prog="ctdna-bert", show_logo="--no-logo" not in arguments, ascii_only="--ascii" in arguments,
+        prog="python ctdna-bert", show_logo="--no-logo" not in arguments, ascii_only="--ascii" in arguments,
         formatter_class=argparse.RawDescriptionHelpFormatter,
         description=f"ctDNA-BERT {__version__}\n{TAGLINE}\n\n{OVERVIEW}",
-        epilog="Examples:\n  ctdna-bert demo --output-dir outputs/synthetic_smoke\n"
-               "  ctdna-bert build-dataset --help\n  ctdna-bert score --help\n\n"
-               "Run ctdna-bert COMMAND --help for workflow arguments.",
+        epilog="Examples:\n  python ctdna-bert demo --output-dir outputs/synthetic_smoke\n"
+               "  python ctdna-bert build-dataset --help\n  python ctdna-bert score --help\n\n"
+               "Run python ctdna-bert COMMAND --help for workflow arguments.",
     )
     parser.add_argument("--version", action="version", version=f"ctdna-bert {__version__}")
     branding = parser.add_mutually_exclusive_group()
@@ -81,5 +81,5 @@ def main(argv: list[str] | None = None) -> None:
         else:
             function(stage, remaining)
     except ModuleNotFoundError as exc:
-        parser.exit(2, f"Missing dependency {exc.name!r}. Install the all extra for this workflow: "
-                       "python -m pip install 'ctdna-bert[all]' (use a local wheel path before release).\n")
+        parser.exit(2, f"Missing dependency {exc.name!r}. Use a Python environment with the workflow "
+                       "dependencies listed in requirements.txt; see docs/ENVIRONMENT.md.\n")

@@ -2,20 +2,19 @@
 
 ## Environment
 
-Create or activate `ctDNA-BERT` using `environment.yml`. The package supports Python >=3.9. `requirements-testing.txt` records Python dependency versions, and the environment specification includes samtools 1.24. See [runtime requirements](ENVIRONMENT.md) for platform-specific builds.
+Run from the GitHub checkout using a Python environment with the dependencies in `requirements.txt`. `requirements-testing.txt` records the Python 3.9 reference versions and test tools. BAM mixing additionally requires samtools; the reference version is 1.24. See [runtime requirements](ENVIRONMENT.md) and [source execution](SOURCE_USAGE.md).
 
 ```bash
-conda activate ctDNA-BERT
 python examples/run_smoke.py --output-dir outputs/synthetic_smoke
-python -m unittest discover -s tests -v
-ruff check .
+PYTHONPATH=src python -m unittest discover -s tests -v
+python -m ruff check .
 ```
 
 The offline example generates read tables and initializes tiny BERT models randomly. It writes datasets, checkpoints, read scores, sample summaries and attention exports. Expected output names and counts are listed under [examples](../examples/README.md).
 
 ## Checkpoint and tokenizer
 
-Trained model weights are under restricted access. Access instructions will be announced with the release. Supply a checkpoint directory, or one complete weight file with its saved configuration. `ctdna-bert register-checkpoint` creates a new model directory, copies weight bytes, records file hashes and pairs the model with its matching tokenizer. See [model input options](MODEL_INPUT.md).
+Trained model weights are under restricted access. Access instructions will be announced with the release. Supply a checkpoint directory, or one complete weight file with its saved configuration. `python ctdna-bert register-checkpoint` creates a new model directory, copies weight bytes, records file hashes and pairs the model with its matching tokenizer. See [model input options](MODEL_INPUT.md).
 
 Inference selects an exact saved class name with `--score-class`; `--tumor-label` is an alias. Schema version 2 manifests record the class name and index, checkpoint/tokenizer fingerprints and inference mode. `configs/models/bert_base.json` supplies model dimensions for initialization. Registration records an initialization-reference hash and any saved checkpoint step.
 

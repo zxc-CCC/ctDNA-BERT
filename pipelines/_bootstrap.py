@@ -1,4 +1,4 @@
-"""Allow source-checkout entrypoints to run before an editable installation."""
+"""Allow numbered entrypoints to run directly from the source checkout."""
 
 import sys
 from pathlib import Path

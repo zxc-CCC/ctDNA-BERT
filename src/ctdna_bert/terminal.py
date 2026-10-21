@@ -1,4 +1,4 @@
-"""Plain-text branding for the installed command-line interface."""
+"""Plain-text branding for the source command-line interface."""
 
 from __future__ import annotations
 
