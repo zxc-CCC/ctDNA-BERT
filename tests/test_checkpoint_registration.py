@@ -20,10 +20,12 @@ from ctdna_bert.training.provenance import sha256_file
 
 
 class CheckpointRegistrationTests(unittest.TestCase):
+    # Match load_classifier's attention backend for bitwise prediction comparisons.
     def make_model(self, directory):
         torch.set_num_threads(1)
         config = BertConfig(vocab_size=4098, hidden_size=8, num_hidden_layers=1, num_attention_heads=2,
                             intermediate_size=16, max_position_embeddings=64, pad_token_id=3,
+                            attn_implementation='eager',
                             id2label={0: 'class_A', 1: 'class_B'}, label2id={'class_A': 0, 'class_B': 1})
         model = BertForSequenceClassification(config).eval()
         model.save_pretrained(directory)
@@ -36,6 +38,7 @@ class CheckpointRegistrationTests(unittest.TestCase):
             source, output=root/'source', root/'registered'
             config=BertConfig(vocab_size=4098,hidden_size=8,num_hidden_layers=1,num_attention_heads=2,
                               intermediate_size=16,max_position_embeddings=64,pad_token_id=3,
+                              attn_implementation='eager',
                               id2label={0:'Tissue',1:'HEP'},label2id={'Tissue':0,'HEP':1})
             model=BertForSequenceClassification(config).eval()
             model.save_pretrained(source)
