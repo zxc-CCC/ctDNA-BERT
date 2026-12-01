@@ -41,8 +41,8 @@ The repository includes a trained 4,098-token BPE tokenizer, a BERT architecture
 > **Model access.** Trained model weights are under restricted access and are not bundled with the source code. Users select a compatible local checkpoint and matching tokenizer. See [model input options](docs/MODEL_INPUT.md) and [data and weight access](docs/DATA_AND_WEIGHTS.md).
 
 <p align="center">
-  <a href="docs/assets/ctdna-bert-overview.png">
-    <img src="docs/assets/ctdna-bert-overview.png" alt="ctDNA-BERT overview showing cfDNA sources, methylation-aware read representation, and pretraining followed by tissue and xenograft fine-tuning." width="100%">
+  <a href="docs/assets/ctdna-bert-overview-20261201.png">
+    <img src="docs/assets/ctdna-bert-overview-20261201.png" alt="ctDNA-BERT overview showing cfDNA sources, methylation-aware read representation, and pretraining followed by tissue and xenograft fine-tuning." width="100%">
   </a>
   <br>
   <sub><b>ctDNA-BERT overview.</b> <b>a</b>, Sources of cfDNA. <b>b</b>, Integration of nucleotide context, CpG methylation and fragment-end information. <b>c</b>, Masked-language pretraining followed by tissue and xenograft fine-tuning. Click the figure to view it at full resolution.</sub>
